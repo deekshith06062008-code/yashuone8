@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONE8 | Lifestyle Showcase</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    background: #080808;
+    color: white;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #111;
+    border-bottom: 1px solid #c5a45a;
+}
+.logo {
+    font-size: 35px;
+    font-weight: bold;
+    color: #d6b76b;
+    letter-spacing: 5px;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+nav a:hover {
+    color: #d6b76b;
+}
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: radial-gradient(circle, #302718, #111, #000);
+}
+.hero h1 {
+    font-size: 100px;
+    color: #d6b76b;
+    letter-spacing: 12px;
+}
+.hero h2 {
+    font-size: 22px;
+    letter-spacing: 5px;
+    margin-top: 15px;
+}
+.hero p {
+    color: #bbb;
+    margin: 25px 0;
+}
+.button {
+    padding: 14px 30px;
+    border: 1px solid #d6b76b;
+    color: #d6b76b;
+    text-decoration: none;
+    display: inline-block;
+}
+.button:hover {
+    background: #d6b76b;
+    color: black;
+}
+section {
+    padding: 70px 8%;
+}
+.title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 35px;
+}
+.title span {
+    color: #d6b76b;
+}
+.about {
+    background: #151515;
+    text-align: center;
+}
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+    color: #bbb;
+}
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+.card {
+    background: #171717;
+    border: 1px solid #444;
+    padding: 35px 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #d6b76b;
+}
+.icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+.card h3 {
+    color: #d6b76b;
+    margin-bottom: 12px;
+}
+.card p {
+    color: #bbb;
+    line-height: 1.6;
+}
+.banner {
+    text-align: center;
+    background: #17130c;
+}
+.banner h2 {
+    color: #d6b76b;
+    font-size: 32px;
+}
+.banner p {
+    color: #bbb;
+    margin: 20px 0;
+}
+footer {
+    background: #000;
+    text-align: center;
+    padding: 30px;
+    color: #888;
+    line-height: 2;
+}
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+    nav a {
+        margin: 0 7px;
+        font-size: 12px;
+    }
+    .hero h1 {
+        font-size: 60px;
+    }
+    .hero h2 {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="logo">ONE8</div>
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#collection">COLLECTION</a>
+    </nav>
+</header>
+<div class="hero" id="home">
+    <h1>ONE8</h1>
+    <h2>STYLE MEETS PERFORMANCE</h2>
+    <p>SPORT • FASHION • LIFESTYLE</p>
+    <a href="#collection" class="button">EXPLORE COLLECTION</a>
+</div>
+<section class="about" id="about">
+    <h2 class="title">ABOUT <span>ONE8</span></h2>
+    <p>
+        Welcome to our ONE8-inspired brand showcase.
+        Explore a concept celebrating modern sportswear,
+        lifestyle fashion and the spirit of performance.
+        Discover a world where style meets confidence.
+    </p>
+</section>
+<section id="collection">
+    <h2 class="title">OUR <span>COLLECTION</span></h2>
+<div class="products">
+    <div class="card">
+        <div class="icon">👕</div>
+        <h3>SPORTSWEAR</h3>
+        <p>Modern sportswear-inspired fashion.</p>
+    </div>
+    <div class="card">
+        <div class="icon">👟</div>
+        <h3>FOOTWEAR</h3>
+        <p>Everyday style and comfort.</p>
+    </div>
+    <div class="card">
+        <div class="icon">⌚</div>
+        <h3>ACCESSORIES</h3>
+        <p>Complete your lifestyle look.</p>
+    </div>
+    <div class="card">
+        <div class="icon">🏃</div>
+        <h3>ACTIVE LIFE</h3>
+        <p>Inspired by movement and fitness.</p>
+    </div>
+</div>
+</section>
+<section class="banner">
+    <h2>BE BOLD. BE DIFFERENT.</h2>
+    <p>MAKE EVERY MOMENT COUNT.</p>
+    <a href="#home" class="button">BACK TO TOP</a>
+</section>
+<footer>
+    <h2 style="color:#d6b76b;">ONE8</h2>
+    <p>SPORT • STYLE • LIFESTYLE</p>
+    <p>© 2026 ONE8 Concept Showcase</p>
+    <p>Independent student project. Not an official ONE8 website.</p>
+</footer>
+</body>
+</html>
