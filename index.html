@@ -3,224 +3,817 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ONE8 | Lifestyle Showcase</title>
+<title>KING KOHLI | The Run Machine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
+:root {
+    --gold: #d6ad55;
+    --black: #080808;
+    --white: #ffffff;
+    --gray: #a5a5a5;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-html {
     scroll-behavior: smooth;
 }
+
 body {
-    background: #080808;
+    background: var(--black);
     color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
 }
-header {
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 22px 8%;
-    background: #111;
-    border-bottom: 1px solid #c5a45a;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(214,173,85,0.25);
 }
+
 .logo {
-    font-size: 35px;
-    font-weight: bold;
-    color: #d6b76b;
-    letter-spacing: 5px;
+    font-family: 'Anton', sans-serif;
+    font-size: 27px;
+    color: var(--gold);
+    letter-spacing: 2px;
 }
-nav a {
+
+.logo span {
+    color: white;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+nav ul li a {
     color: white;
     text-decoration: none;
-    margin-left: 20px;
-    font-size: 14px;
-}
-nav a:hover {
-    color: #d6b76b;
-}
-.hero {
-    min-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 30px;
-    background: radial-gradient(circle, #302718, #111, #000);
-}
-.hero h1 {
-    font-size: 100px;
-    color: #d6b76b;
-    letter-spacing: 12px;
-}
-.hero h2 {
-    font-size: 22px;
-    letter-spacing: 5px;
-    margin-top: 15px;
-}
-.hero p {
-    color: #bbb;
-    margin: 25px 0;
-}
-.button {
-    padding: 14px 30px;
-    border: 1px solid #d6b76b;
-    color: #d6b76b;
-    text-decoration: none;
-    display: inline-block;
-}
-.button:hover {
-    background: #d6b76b;
-    color: black;
-}
-section {
-    padding: 70px 8%;
-}
-.title {
-    text-align: center;
-    font-size: 35px;
-    margin-bottom: 35px;
-}
-.title span {
-    color: #d6b76b;
-}
-.about {
-    background: #151515;
-    text-align: center;
-}
-.about p {
-    max-width: 750px;
-    margin: auto;
-    line-height: 1.8;
-    color: #bbb;
-}
-.products {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
-}
-.card {
-    background: #171717;
-    border: 1px solid #444;
-    padding: 35px 20px;
-    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
     transition: 0.3s;
 }
-.card:hover {
-    transform: translateY(-8px);
-    border-color: #d6b76b;
+
+nav ul li a:hover,
+nav ul li a.active {
+    color: var(--gold);
 }
-.icon {
-    font-size: 55px;
+
+.menu {
+    display: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding-top: 90px;
+    animation: appear 0.7s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HOME */
+
+.hero {
+    min-height: calc(100vh - 90px);
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    background:
+    linear-gradient(90deg, #080808 15%, rgba(8,8,8,0.85) 45%, rgba(8,8,8,0.15)),
+    url('https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=2000&q=90');
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero-tag {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 13px;
+    font-weight: 700;
     margin-bottom: 20px;
 }
-.card h3 {
-    color: #d6b76b;
-    margin-bottom: 12px;
+
+.hero h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(65px, 11vw, 130px);
+    line-height: 0.95;
+    letter-spacing: 2px;
 }
-.card p {
-    color: #bbb;
-    line-height: 1.6;
+
+.hero h1 span {
+    color: var(--gold);
 }
-.banner {
+
+.hero p {
+    max-width: 550px;
+    color: #cccccc;
+    line-height: 1.9;
+    margin: 25px 0 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    background: var(--gold);
+    color: black;
+    text-decoration: none;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border-radius: 3px;
+    transition: 0.3s;
+    cursor: pointer;
+    border: none;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(214,173,85,0.3);
+}
+
+.hero-stats {
+    display: flex;
+    gap: 55px;
+    margin-top: 60px;
+    flex-wrap: wrap;
+}
+
+.stat h2 {
+    color: var(--gold);
+    font-family: 'Anton', sans-serif;
+    font-size: 35px;
+}
+
+.stat p {
+    color: #aaa;
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* GENERAL */
+
+.container {
+    width: 85%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.section-title {
     text-align: center;
-    background: #17130c;
+    margin-bottom: 55px;
 }
-.banner h2 {
-    color: #d6b76b;
-    font-size: 32px;
+
+.section-title small {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-weight: 700;
 }
-.banner p {
-    color: #bbb;
-    margin: 20px 0;
+
+.section-title h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(45px, 7vw, 75px);
+    margin-top: 10px;
 }
-footer {
-    background: #000;
-    text-align: center;
-    padding: 30px;
-    color: #888;
+
+.section-title h2 span {
+    color: var(--gold);
+}
+
+/* ABOUT */
+
+.about-section {
+    padding: 80px 0;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.about-image {
+    min-height: 480px;
+    background:
+    linear-gradient(0deg, rgba(0,0,0,0.25), transparent),
+    url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1000&q=85');
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(214,173,85,0.5);
+}
+
+.about-text h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: 43px;
+    margin-bottom: 20px;
+}
+
+.about-text h3 span {
+    color: var(--gold);
+}
+
+.about-text p {
+    color: var(--gray);
     line-height: 2;
+    margin-bottom: 20px;
 }
-@media(max-width:600px) {
-    header {
+
+.timeline {
+    margin-top: 35px;
+    border-left: 2px solid var(--gold);
+    padding-left: 25px;
+}
+
+.timeline-item {
+    margin-bottom: 25px;
+}
+
+.timeline-item h4 {
+    color: var(--gold);
+    font-size: 18px;
+}
+
+.timeline-item p {
+    margin: 5px 0;
+}
+
+/* ACHIEVEMENTS */
+
+.achievement-section {
+    padding: 80px 0;
+}
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.achievement-card {
+    padding: 35px 25px;
+    background: linear-gradient(145deg, #171717, #0b0b0b);
+    border: 1px solid #292929;
+    transition: 0.4s;
+    text-align: center;
+}
+
+.achievement-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 35px rgba(214,173,85,0.12);
+}
+
+.achievement-card .icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.achievement-card h3 {
+    color: var(--gold);
+    font-family: 'Anton', sans-serif;
+    font-size: 35px;
+}
+
+.achievement-card p {
+    color: var(--gray);
+    font-size: 13px;
+    margin-top: 10px;
+    line-height: 1.7;
+}
+
+.records {
+    margin-top: 70px;
+    padding: 50px;
+    background: #151515;
+    border: 1px solid #292929;
+}
+
+.records h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: 35px;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.record-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.record {
+    padding: 15px;
+    border-bottom: 1px solid #333;
+    color: #ddd;
+}
+
+.record span {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+/* GALLERY */
+
+.gallery-section {
+    padding: 80px 0;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.gallery-item {
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #333;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.6s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.12);
+}
+
+.gallery-item::after {
+    content: "KING KOHLI";
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: white;
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 2px;
+    font-size: 25px;
+    text-shadow: 0 2px 10px black;
+}
+
+.quote {
+    text-align: center;
+    margin-top: 80px;
+    padding: 55px 20px;
+    background: #151515;
+    border-top: 2px solid var(--gold);
+}
+
+.quote h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(30px, 5vw, 55px);
+}
+
+.quote h2 span {
+    color: var(--gold);
+}
+
+.quote p {
+    color: var(--gray);
+    margin-top: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 10%;
+    background: #050505;
+    text-align: center;
+    border-top: 1px solid #292929;
+}
+
+footer h2 {
+    color: var(--gold);
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 3px;
+}
+
+footer p {
+    color: #777;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    nav {
+        padding: 18px 6%;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #090909;
         flex-direction: column;
-        gap: 18px;
+        text-align: center;
+        padding: 25px;
+        gap: 25px;
+        border-bottom: 1px solid var(--gold);
     }
-    nav a {
-        margin: 0 7px;
-        font-size: 12px;
+
+    nav ul.show {
+        display: flex;
     }
-    .hero h1 {
-        font-size: 60px;
+
+    .about-grid {
+        grid-template-columns: 1fr;
     }
-    .hero h2 {
-        font-size: 16px;
+
+    .achievement-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero {
+        padding: 60px 7%;
+        background-position: 60% center;
+    }
+}
+
+@media(max-width: 550px) {
+    .achievement-grid,
+    .gallery-grid,
+    .record-list {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-stats {
+        gap: 25px;
+    }
+
+    .about-image {
+        min-height: 320px;
+    }
+
+    .records {
+        padding: 25px;
+    }
+
+    .gallery-item {
+        height: 250px;
     }
 }
 </style>
 </head>
+
 <body>
-<header>
-    <div class="logo">ONE8</div>
-    <nav>
-        <a href="#home">HOME</a>
-        <a href="#about">ABOUT</a>
-        <a href="#collection">COLLECTION</a>
-    </nav>
-</header>
-<div class="hero" id="home">
-    <h1>ONE8</h1>
-    <h2>STYLE MEETS PERFORMANCE</h2>
-    <p>SPORT • FASHION • LIFESTYLE</p>
-    <a href="#collection" class="button">EXPLORE COLLECTION</a>
-</div>
-<section class="about" id="about">
-    <h2 class="title">ABOUT <span>ONE8</span></h2>
-    <p>
-        Welcome to our ONE8-inspired brand showcase.
-        Explore a concept celebrating modern sportswear,
-        lifestyle fashion and the spirit of performance.
-        Discover a world where style meets confidence.
-    </p>
+
+<nav>
+    <div class="logo">KING <span>KOHLI.</span></div>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+    <ul id="navLinks">
+        <li><a href="#" class="active" onclick="showPage('home',this)">HOME</a></li>
+        <li><a href="#" onclick="showPage('about',this)">ABOUT</a></li>
+        <li><a href="#" onclick="showPage('achievements',this)">ACHIEVEMENTS</a></li>
+        <li><a href="#" onclick="showPage('gallery',this)">GALLERY</a></li>
+    </ul>
+</nav>
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+        <div class="hero-content">
+
+            <div class="hero-tag">THE LEGEND • THE PASSION • THE KING</div>
+
+            <h1>VIRAT<br><span>KOHLI.</span></h1>
+
+            <p>
+                A name that represents passion, dedication and excellence.
+                From a young dreamer in Delhi to one of the greatest
+                batters in cricket history.
+            </p>
+
+            <button class="btn" onclick="showPage('about')">
+                EXPLORE HIS JOURNEY →
+            </button>
+
+            <div class="hero-stats">
+
+                <div class="stat">
+                    <h2>2008</h2>
+                    <p>INTERNATIONAL DEBUT</p>
+                </div>
+
+                <div class="stat">
+                    <h2>2011</h2>
+                    <p>WORLD CUP WINNER</p>
+                </div>
+
+                <div class="stat">
+                    <h2>2024</h2>
+                    <p>T20 WORLD CUP WINNER</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
 </section>
-<section id="collection">
-    <h2 class="title">OUR <span>COLLECTION</span></h2>
-<div class="products">
-    <div class="card">
-        <div class="icon">👕</div>
-        <h3>SPORTSWEAR</h3>
-        <p>Modern sportswear-inspired fashion.</p>
+
+<!-- ABOUT PAGE -->
+
+<section id="about" class="page">
+
+    <div class="about-section container">
+
+        <div class="section-title">
+            <small>THE STORY BEHIND THE LEGEND</small>
+            <h2>ABOUT <span>KOHLI</span></h2>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-image"></div>
+
+            <div class="about-text">
+
+                <h3>MORE THAN <span>A CRICKETER.</span></h3>
+
+                <p>
+                    Virat Kohli was born on 5 November 1988 in Delhi, India.
+                    From an early age, he showed a strong passion for cricket
+                    and worked hard to turn his dream into reality.
+                </p>
+
+                <p>
+                    He captained India to victory in the 2008 ICC Under-19
+                    Cricket World Cup. Later that year, he made his
+                    international debut and began an extraordinary career.
+                </p>
+
+                <p>
+                    Known for his consistency, determination and competitive
+                    spirit, Kohli has become one of the most celebrated
+                    batters in modern cricket.
+                </p>
+
+                <div class="timeline">
+
+                    <div class="timeline-item">
+                        <h4>1988 — THE BEGINNING</h4>
+                        <p>Born in Delhi, India.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>2008 — WORLD CHAMPION</h4>
+                        <p>Led India to the Under-19 World Cup title.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>2011 — WORLD CUP GLORY</h4>
+                        <p>Won the ICC Cricket World Cup with India.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>2024 — WORLD CHAMPION AGAIN</h4>
+                        <p>Helped India win the ICC Men's T20 World Cup.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
     </div>
-    <div class="card">
-        <div class="icon">👟</div>
-        <h3>FOOTWEAR</h3>
-        <p>Everyday style and comfort.</p>
-    </div>
-    <div class="card">
-        <div class="icon">⌚</div>
-        <h3>ACCESSORIES</h3>
-        <p>Complete your lifestyle look.</p>
-    </div>
-    <div class="card">
-        <div class="icon">🏃</div>
-        <h3>ACTIVE LIFE</h3>
-        <p>Inspired by movement and fitness.</p>
-    </div>
-</div>
+
 </section>
-<section class="banner">
-    <h2>BE BOLD. BE DIFFERENT.</h2>
-    <p>MAKE EVERY MOMENT COUNT.</p>
-    <a href="#home" class="button">BACK TO TOP</a>
+
+<!-- ACHIEVEMENTS PAGE -->
+
+<section id="achievements" class="page">
+
+    <div class="achievement-section container">
+
+        <div class="section-title">
+            <small>NUMBERS THAT TELL A STORY</small>
+            <h2>CAREER <span>ACHIEVEMENTS</span></h2>
+        </div>
+
+        <div class="achievement-grid">
+
+            <div class="achievement-card">
+                <div class="icon">🏆</div>
+                <h3>2011</h3>
+                <p>ICC Cricket World Cup Champion with India.</p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="icon">🌍</div>
+                <h3>2024</h3>
+                <p>ICC Men's T20 World Cup Champion.</p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="icon">👑</div>
+                <h3>2013</h3>
+                <p>Received the ICC ODI Player of the Year award.</p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="icon">⭐</div>
+                <h3>2018</h3>
+                <p>Won the Sir Garfield Sobers Trophy for ICC Cricketer of the Year.</p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="icon">🔥</div>
+                <h3>2016</h3>
+                <p>Had an outstanding T20 season and earned major ICC recognition.</p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="icon">💪</div>
+                <h3>IPL</h3>
+                <p>One of the most celebrated players in Royal Challengers Bengaluru history.</p>
+            </div>
+
+        </div>
+
+        <div class="records">
+
+            <h3>CAREER HIGHLIGHTS</h3>
+
+            <div class="record-list">
+
+                <div class="record">
+                    <span>01.</span> Three-format international century scorer
+                </div>
+
+                <div class="record">
+                    <span>02.</span> Multiple ICC individual awards
+                </div>
+
+                <div class="record">
+                    <span>03.</span> Former captain of the Indian cricket team
+                </div>
+
+                <div class="record">
+                    <span>04.</span> 2023 Cricket World Cup finalist
+                </div>
+
+                <div class="record">
+                    <span>05.</span> 2025 ICC Champions Trophy winner
+                </div>
+
+                <div class="record">
+                    <span>06.</span> 2025 IPL champion with RCB
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
+
+<!-- GALLERY PAGE -->
+
+<section id="gallery" class="page">
+
+    <div class="gallery-section container">
+
+        <div class="section-title">
+            <small>THE MOMENTS THAT INSPIRE MILLIONS</small>
+            <h2>THE <span>GALLERY</span></h2>
+        </div>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=900&q=85" alt="Cricket stadium">
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=900&q=85" alt="Cricket ground">
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1593766827228-8737b86a9b06?auto=format&fit=crop&w=900&q=85" alt="Cricket action">
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=85" alt="Cricket match">
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&fit=crop&w=900&q=85" alt="Sports stadium">
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=85" alt="Sports action">
+            </div>
+
+        </div>
+
+        <div class="quote">
+            <h2>CHASING <span>EXCELLENCE.</span></h2>
+            <p>A journey built on discipline, passion and an unbreakable belief in hard work.</p>
+        </div>
+
+    </div>
+
+</section>
+
 <footer>
-    <h2 style="color:#d6b76b;">ONE8</h2>
-    <p>SPORT • STYLE • LIFESTYLE</p>
-    <p>© 2026 ONE8 Concept Showcase</p>
-    <p>Independent student project. Not an official ONE8 website.</p>
+    <h2>KING KOHLI</h2>
+    <p>A fan-made tribute website. Not affiliated with Virat Kohli.</p>
+    <p>© 2026 KING KOHLI FAN PROJECT</p>
 </footer>
+
+<script>
+
+function showPage(pageId, element) {
+
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    document.querySelectorAll('nav ul a').forEach(link => {
+        link.classList.remove('active');
+    });
+
+    if(element) {
+        element.classList.add('active');
+    } else {
+        document.querySelectorAll('nav ul a').forEach(link => {
+            if(link.textContent.toLowerCase() === pageId) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    document.getElementById('navLinks').classList.remove('show');
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('show');
+}
+
+</script>
+
 </body>
 </html>
